@@ -11,7 +11,7 @@ Prerequisites
 
 This note defines the expressions, the mountain and the expansion rule of the official ω-Y sequence. The rule is the transcription of [notes/03-official-rule.md](../../notes/03-official-rule.md) (Japanese), rewritten in the symbols of this note.
 
-The example values were computed with a Python program that implements this rule. This program gives the same results as the implementation of this repository, [reference/official/omegay.cjs](../../reference/official/omegay.cjs), on 3897 expansions. They are the expansions $`s[n]`$ ($`n = 1, 2, 3`$, §5) of the expressions of length at most 5 with values at most 6, and of the expressions that appear in this note.
+The example values were computed with a Python program that implements this rule. This program gives the same results as the implementation of this repository, [reference/official/omegay.cjs](../../reference/official/omegay.cjs), on 3897 expansions. They are the expansions $`s[n]`$ ($`n = 1, 2, 3`$, §5) of the expressions of length at most 5 with values at most 6, and of the expressions that appear in this note. The comparisons with 1-Y in §3, §5.7 and §5.8 were computed with this program extended by a record of the origin of every node ([reference/official/omegay-trace.cjs](../../reference/official/omegay-trace.cjs)) and with a Python program that follows the definition of the 1-Y version (2026-09-27).
 
 ## 1. Expressions
 
@@ -114,6 +114,17 @@ When the new row reaches the row of the next node of column 1 ($`\omega`$, $`\om
 
 For the bottom node of column 2 (value 3), the first candidate $`(1, 0)`$ has value 3, which is not smaller than 3. The next candidate is the bottom node of column 0, of value 1, and it is the parent. $`P((2, 0)) = (0, 0)`$.
 
+**Definition (layer of an edge).** The **layer** of an edge $`(u, u^+)`$ is $`\deg \mathrm{row}(u^+)`$. It is defined because $`\mathrm{row}(u^+) \ge 1`$. The degree of a finite row at least 1 is 0. The edges of column 1 of Example 1 go up, from the bottom, to rows 1, $`\omega`$, $`\omega^2`$, so their layers are 0, 1, 2.
+
+**Correspondence with the 1-Y mountain.** The 1-Y mountain ([1-Y version study/05](https://github.com/koteitan/1y-wo-por/blob/main/study/05-1y-mountain.md) §2–§4) is a stack of the mountains of layers $`0, 1, 2, \ldots`$. The top value of layer $`k`$ is the value of row 0 of layer $`k + 1`$. So we line up the values of 1-Y column $`c`$ in one sequence: layer 0 from row 0 to the top, then layer 1 from row 1 to the top, then layer 2 from row 1 to the top, and so on (the top of layer $`k`$ and row 0 of layer $`k + 1`$ count as one). Neighbours in the sequence are joined by 1-Y parent–child edges. In the range checked by computer, the following two things held.
+
+1. Reading the values of the nodes of column $`c`$ of $`M(s)`$ from the bottom gives the sequence of 1-Y column $`c`$.
+2. The edge of $`M(s)`$ that corresponds to a 1-Y edge of layer $`k`$, row $`r`$ with parent column $`p`$ has layer $`k`$ and parent column $`p`$.
+
+So in this range, the layer of an edge represents the 1-Y layer. The height $`h_k(c)`$ of 1-Y column $`c`$ in layer $`k`$ is the number of edges of layer $`k`$ in column $`c`$ of $`M(s)`$.
+
+The checked range is the 1630 expressions of length at most 5 whose last entry is not 1, reached from the seeds $`(1, 2)`$, $`(1, 3)`$, $`(1, 4)`$ by repeating 1-Y expansions ($`n = 1, 2, 3`$) and taking prefixes (2026-09-27). Outside this range it was not checked. This is not a proof. We do not prove it here.
+
 ## 4. Regions
 
 **Definition (region).** For $`d \ge 1`$ and a row $`\beta`$, the following set of rows is called "the **region** of level $`d`$ containing $`\beta`$".
@@ -141,6 +152,16 @@ For a nonempty expression $`s`$ and a natural number $`n`$ (the number of copies
 - Let $`t`$ be the top node of column $`x_0`$ and $`\tau = \mathrm{row}(t)`$.
 - If $`s_{x_0} = 1`$ ($`t`$ is a bottom node and has no parent) or $`n = 0`$, let $`s[n] = (s_0, \ldots, s_{x_0 - 1})`$. This only deletes the last term. From now on assume $`s_{x_0} \gt 1`$ and $`n \ge 1`$.
 - Let the **root** be $`r = \pi(t)`$, the **root column** $`c_r = \mathrm{col}(r)`$, and the **width** $`w = x_0 - c_r`$.
+- Let the **root layer** be $`K = \deg \tau`$ ($`\tau \ge 1`$ because $`s_{x_0} \gt 1`$). $`K`$ is the layer of the top edge of column $`x_0`$.
+
+We compare with the 1-Y bad root (1-Y version §5). For the expressions in the table below, the root column and the root layer equal the column and the layer of the 1-Y bad root.
+
+| expression | root $`r`$ (column, row) | $`\tau`$ | root layer $`K`$ | 1-Y bad root (layer, row, column) |
+|---|---|---|---|---|
+| $`(1, 2, 3)`$ | $`(1, 0)`$ | $`1`$ | 0 | $`(0, 0, 1)`$ |
+| $`(1, 2, 4)`$ | $`(1, 1)`$ | $`2`$ | 0 | $`(0, 1, 1)`$ |
+| $`(1, 3)`$ | $`(0, 0)`$ | $`\omega`$ | 1 | $`(1, 0, 0)`$ |
+| $`(1, 2, 4, 3)`$ | $`(1, 0)`$ | $`1`$ | 0 | $`(0, 0, 1)`$ |
 
 The **column map** $`\mu_i`$ is defined as follows.
 
@@ -159,6 +180,7 @@ x \in \begin{cases} \{x_0\} & (i = 0) \cr \{c_r + 1, \ldots, x_0\} & (1 \le i \l
 - The columns built with the number $`i`$ together are called **block** $`i`$. Block 0 is column $`x_0`$ alone. $`i`$ is called the **block number**.
 - When column $`X`$ is built, the nodes read are always nodes of the original mountain $`M(s)`$. The one exception is $`u_q`$ of §5.4, which is read from an output column.
 - $`s[n]`$ is the sequence of the values of the bottom nodes of the output columns. Its length is $`x_0 + n \cdot w`$.
+- In terms of the blocks of §6 of the 1-Y version, the output column $`X = x + i \cdot w`$ is the column at position $`j = x - c_r \ge 1`$ of block $`i`$ if $`x \lt x_0`$, and the first column (position $`j = 0`$) of block $`i + 1`$ if $`x = x_0`$. $`x`$ corresponds to the source column $`\sigma`$ of the 1-Y version, and $`i`$ to the number of shifts $`b`$.
 
 ### 5.2 Building a column
 
@@ -263,6 +285,88 @@ In the following cases the rule has no meaning. In this note the expansion fails
 
 None of them occurred in the tests against the official program ([notes/03-official-rule.md](../../notes/03-official-rule.md) §6, Japanese).
 
+### 5.7 Branch tree
+
+We divide the edges placed in the output columns by §5.2–§5.5 into the branches below. The numbers of the branches are the same as the branch numbers of step 1 of §6 of the 1-Y version. In the checked range, branches with the same number give the edges at the same places as the same 1-Y branch (§5.8). Every edge is first divided into (1)–(3) by comparing its layer $`\ell`$ with the root layer $`K`$. Branches (1-3), (2-4), (3-2-1-4), (3-2-3) do not exist in 1-Y. The branches do not change the rule; they only number the edges placed by §5.2–§5.5.
+
+Notation. Consider an edge $`(u, u^+)`$ of the output column $`X = x + i \cdot w`$, and let $`\ell`$ be its layer. The pair that placed $`u^+`$ comes from an item of level 1 (§5.3) or from the upper part (§5.5). The **source node** of the pair is defined as follows.
+
+- An item of level 1 with $`C = \bot`$ ($`S = \{\alpha\}`$): the node $`(x, \alpha)`$.
+- An item of level 1 with $`C \ne \bot`$: the node $`(x, C)`$.
+- The upper part: the node of column $`x'`$ of $`M(s)`$ that gave the pair.
+
+An edge where $`\mathrm{row}(u^+)`$ equals the row of the source node is called an **edge copied in the same row**. Edges of the upper part always are. Among the rows of column $`X`$, the set of rows of nodes placed by gap copies (§5.3) whose degree is $`\ell`$ is written $`F_\ell(X)`$. Here the degree of row 0 is taken to be 0.
+
+A branch is called by the number at its head ((2-3-1) and so on). In the examples of §6, the numbers of the branches that make edges are written as "branches used". The "unchanged" branches (1-1), (2-1), (3-1) are not written. "Unchanged" means that the output column is the same column of $`M(s)`$. In every branch, the parent is decided by the rule of §5.2.
+
+- **(0)** No root: delete the last entry (§5.1).
+- **(1) Layer $`\ell \gt K`$ (above the root)**
+  - (1-1) $`X \lt x_0`$: unchanged.
+  - (1-2) $`X \ge x_0`$, an edge copied in the same row: the row of the upper node is the row of the source node.
+  - (1-3) $`X \ge x_0`$, an edge not copied in the same row (not in 1-Y).
+- **(2) Layer $`\ell = K`$ (the root layer)**
+  - (2-1) $`X \lt x_0`$: unchanged.
+  - (2-2) $`x \lt x_0`$, an edge copied in the same row: the row of the upper node is the row of the source node.
+  - (2-3) $`x = x_0`$ (the first column of a 1-Y block), an edge copied in the same row: the row of the upper node is the row of the source node. Let $`\nu`$ be the parent of the source node. The branch splits by the column of $`\nu`$.
+    - (2-3-1) $`\mathrm{col}(\nu) \ge c_r`$.
+    - (2-3-2) $`\mathrm{col}(\nu) \lt c_r`$.
+  - (2-4) $`X \ge x_0`$, an edge not copied in the same row (not in 1-Y).
+- **(3) Layer $`\ell \lt K`$ (below the root)**
+  - (3-1) $`X \lt x_0`$: unchanged.
+  - (3-2) $`X \ge x_0`$. In the checked range (§5.8), the edges of layer $`\lt K`$ of $`X = x_0`$ had the same number and the same parent columns as the edges of layer $`\lt K`$ of column $`x_0`$ of $`M(s)`$. The edges of $`X \gt x_0`$ are as follows.
+    - (3-2-1) $`F_\ell(X) \ne \emptyset`$:
+      - (3-2-1-1) an edge copied in the same row.
+      - (3-2-1-2) an edge whose upper node was placed by a gap copy, with $`\deg \mathrm{row}(u) = \ell`$.
+      - (3-2-1-3) an edge whose upper node was placed by an item of level 1 with $`C = \bot`$, not copied in the same row, whose source node has a row of degree $`\ell`$.
+      - (3-2-1-4) an edge in none of (3-2-1-1)–(3-2-1-3) (not in 1-Y).
+    - (3-2-2) $`F_\ell(X) = \emptyset`$, an edge copied in the same row.
+    - (3-2-3) $`F_\ell(X) = \emptyset`$, an edge not copied in the same row (not in 1-Y).
+
+Since the division is by whether the edge is copied in the same row or not, every edge of $`X \gt x_0`$, and every edge of layer $`\ge K`$ of $`X = x_0`$, belongs to exactly one branch.
+
+### 5.8 Correspondence with the 1-Y expansion
+
+By the "Correspondence with the 1-Y mountain" of §3, we regard the edges of official ω-Y as the edges of 1-Y. Then the words of the expansion correspond as follows. The 1-Y notation is that of §3–§6 of the 1-Y version.
+
+| 1-Y | official ω-Y |
+|---|---|
+| the edge of column $`c`$, layer $`k`$, from row $`r`$ to $`r + 1`$ | the $`(r + 1)`$-th edge from the bottom among the edges of layer $`k`$ of column $`c`$ |
+| the column $`z`$ and layer $`K`$ of the bad root | the root column $`c_r`$ and the root layer $`K`$ |
+| the last column $`x`$ (the first column of block 1) | output column $`x_0`$ (block 0) |
+| the column at position $`j \ge 1`$ of block $`i`$ | the output column $`x + i \cdot w`$ with $`x = c_r + j`$ |
+| the first column of block $`i + 1`$ ($`j = 0`$) | the output column $`x_0 + i \cdot w`$ with $`x = x_0`$ |
+| the source column $`\sigma`$ and the number of shifts $`b`$ | the source column $`x`$ and the block number $`i`$ |
+| in layer $`k \lt K`$, $`\sigma`$ lies above $`z`$ | $`F_k(X) \ne \emptyset`$ |
+
+Branches with the same number do the same thing, as follows. The minimal example is the lexicographically smallest expression, in the two ranges below, among the expansions ($`n = 2`$) that use the branch.
+
+| branch | what 1-Y does | what official ω-Y does | minimal example |
+|---|---|---|---|
+| (0) | no bad root; delete the last column | no root; delete the last entry | $`(1)`$ |
+| (1-1), (2-1), (3-1) | unchanged | columns $`\lt x_0`$ are unchanged | |
+| (1-2) | layer $`\gt K`$; copy column $`z + j`$ shifted $`i`$ times | layer $`\gt K`$; copy in the same row | $`(1, 3, 2)`$ |
+| (2-2) | layer $`K`$, $`j \ge 1`$; copy with a shift | layer $`K`$, $`x \lt x_0`$; copy in the same row | $`(1, 2, 2)`$ |
+| (2-3-1) | layer $`K`$, $`j = 0`$, row $`\lt d`$; shift the parent of $`x`$ $`i - 1`$ times | layer $`K`$, $`x = x_0`$; the parent of the source node is in column $`c_r`$ or to its right | $`(1, 2, 4)`$ |
+| (2-3-2) | layer $`K`$, $`j = 0`$, row $`\ge d`$; use the parent of $`z`$ as it is | layer $`K`$, $`x = x_0`$; the parent of the source node is left of column $`c_r`$ | $`(1, 2, 3)`$ |
+| (3-2-1-1) | layer $`\lt K`$, above $`z`$, row $`\lt f`$; copy with a shift | layer $`\lt K`$, $`F_\ell(X) \ne \emptyset`$; copy in the same row | $`(1, 3, 2, 5)`$ |
+| (3-2-1-2) | stretch $`b e`$ rows from row $`f`$; the parent is $`\mathrm{par}_{k,f}(\sigma) + b L`$ | edges of gap copies that do not cross a layer | $`(1, 3)`$ |
+| (3-2-1-3) | rows $`\ge f + b e`$; copy lifted by $`b e`$ rows | edges copied to a higher row by items with $`C = \bot`$, in the same layer as the row of the source node | $`(1, 3)`$ |
+| (3-2-2) | layer $`\lt K`$, not above $`z`$; copy with a shift | layer $`\lt K`$, $`F_\ell(X) = \emptyset`$; copy in the same row | does not occur in the checked range |
+| (1-3) | none | layer $`\gt K`$; edges not copied in the same row | does not occur in the checked range |
+| (2-4) | none | layer $`K`$; edges not copied in the same row | $`(1, 3, 10)`$ |
+| (3-2-1-4) | none | layer $`\lt K`$, $`F_\ell(X) \ne \emptyset`$; edges in none of (3-2-1-1)–(3-2-1-3) | $`(1, 4)`$ |
+| (3-2-3) | none | layer $`\lt K`$, $`F_\ell(X) = \emptyset`$; edges not copied in the same row | does not occur in the checked range |
+
+**Checked range (comparison with 1-Y).** The following was checked by computer (2026-09-27). This is not a proof. We do not prove it here.
+
+- The 4890 expansions with $`n = 1, 2, 3`$ of the same 1630 expressions as in §3 were compared with their expansions under the 1-Y rule.
+  - In 3875 expansions, the values were the same as in 1-Y. Then, on all edges of columns $`x_0`$ and beyond, the branch-tree number equalled the 1-Y branch number, and the parent column was the same.
+  - In 995 expansions, the values differed from 1-Y, but the numbers agreed on all edges. Only the parent columns of edges of (3-2-1-2) differed (3390 edges). This is the difference in the choice of the parent of a gap node in §7. The minimal example is $`(1, 3, 3)[2]`$ (§6.1).
+  - In the remaining 20 expansions, the number of edges also differed. $`(1, 4)[2]`$ and $`(1, 4)[3]`$ have edges of (3-2-1-4). In the 18 expansions with $`n = 1, 2, 3`$ of $`(1, 3, 8, 9, 8)`$, $`(1, 3, 8, 10, 8)`$, $`(1, 3, 9, 10, 8)`$, $`(1, 3, 9, 10, 9)`$, $`(1, 3, 9, 11, 8)`$, $`(1, 3, 9, 11, 9)`$, an edge that is (3-2-2) in 1-Y is (3-2-1-1) in the official rule, and the column gets more gap copies in layer 0. For example, in $`(1, 3, 8, 9, 8)`$ ($`c_r = 1`$, $`w = 3`$), in the output column $`3 + 3i`$ with $`x = 3`$, the edge to row 1 is (3-2-1-1), and there are $`i`$ more gap copies ($`i = 1, 2, 3`$).
+- For the 3545 expressions of length at most 5 reached from the seeds $`(1, 2)`$, $`(1, 3)`$, $`(1, 4)`$ by repeating official expansions ($`n = 0, 1, 2, 3`$) and taking prefixes, we counted the expansions that use each branch, over the 10125 expansions with $`n = 1, 2, 3`$ of the expressions whose last entry is not 1. Among the branches not in 1-Y, 957 expansions used (2-4) and 2 expansions used (3-2-1-4) ($`(1, 4)[2]`$, $`(1, 4)[3]`$). No expansion used (1-3), (3-2-2) or (3-2-3). The minimal example $`(1, 3, 10)`$ of (2-4) is not reached from a seed in 1-Y.
+
+$`(1, 3, 4, 2, 5, 6, 5)[2]`$, which uses (3-2-2) in 1-Y (the minimal example in §4 of [weak-magma ω-Y version study/05](https://github.com/koteitan/wmwy-wo-por/blob/main/study/05-omegay-mountain.md)), does not use (3-2-2) in the official rule. Its edge goes to (3-2-1-1), and its values also differ from 1-Y (§6.3).
+
 ## 6. Examples
 
 ### 6.1 $`(1,3,3)[2]`$
@@ -289,6 +393,8 @@ $`M(1,3,3)`$ is Example 2 of §3. $`t = (2, \omega)`$, $`\tau = \omega`$, $`r = 
 
 Hence $`s[2] = (1, 3, 2, 5, 7, 12)`$.
 
+**Branches used (§5.7).** (2-2): columns 3, 5 of layer 1. (3-2-1-2), (3-2-1-3): columns 3, 4, 5 of layer 0. $`K = 1`$. The edge to row 1 of column 4 (the gap copy of step 5) is (3-2-1-2), and its parent is in output column 3. Under the 1-Y rule, the parent of this edge is in column 2, and $`s[2] = (1, 3, 2, 5, 4, 9)`$.
+
 ### 6.2 Column 4 of $`(1,4,4)[2]`$ (an example of case 4)
 
 Columns 1 and 2 of $`M(1,4,4)`$ are both `0:4, 1:3←c0@0, ω:2←c0@0, ω²:1←c0@0` (computed with Python). $`t = (2, \omega^2)`$, $`\tau = \omega^2`$, $`c_r = 0`$, $`w = 2`$, and the only region of the lower part is $`L_{2,0} = \{\alpha \mid \alpha \lt \omega^2\}`$ (level 3). Column 4 has $`i = 1`$ and $`x = 2`$.
@@ -301,27 +407,43 @@ Columns 1 and 2 of $`M(1,4,4)`$ are both `0:4, 1:3←c0@0, ω:2←c0@0, ω²:1�
 
 The gap copies are the three nodes at rows 1, 2, 3. This number 3 is the sum of the number of generations $`g = 2`$ and $`h_q = 1`$.
 
-### 6.3 Table of expansions (computed with Python)
+**Branches used (§5.7).** $`K = 2`$. The edges to rows 1, 2, 3 of column 4 are (3-2-1-2). The edge to row $`\omega`$ is a gap copy, but the row 3 of its lower node has degree 0, which differs from layer 1, so it is (3-2-1-4). The edge to row $`\omega + 1`$ is (3-2-1-4), because the row of its source node $`(2, 1)`$ has degree 0, which differs from layer 1. The edge to row $`\omega \cdot 2`$ is in layer 1, the same as its source node $`(2, \omega)`$, and is (3-2-1-3).
 
-| Expression $`s`$ | $`n`$ | $`s[n]`$ |
-|---|---|---|
-| $`(1,2)`$ | 3 | $`(1,1,1,1)`$ |
-| $`(1,2,2)`$ | 2 | $`(1,2,1,2,1,2)`$ |
-| $`(1,2,3)`$ | 2 | $`(1,2,2,2)`$ |
-| $`(1,2,4)`$ | 2 | $`(1,2,3,4)`$ |
-| $`(1,3)`$ | 2 | $`(1,2,4)`$ |
-| $`(1,3)`$ | 3 | $`(1,2,4,8)`$ |
-| $`(1,3,3)`$ | 0 | $`(1,3)`$ |
-| $`(1,3,3)`$ | 1 | $`(1,3,2,5)`$ |
-| $`(1,3,3)`$ | 2 | $`(1,3,2,5,7,12)`$ |
-| $`(1,3,3)`$ | 3 | $`(1,3,2,5,7,12,19,31)`$ |
-| $`(1,3,4)`$ | 1 | $`(1,3,3)`$ |
-| $`(1,3,4)`$ | 2 | $`(1,3,3,3)`$ |
-| $`(1,4)`$ | 1 | $`(1,3)`$ |
-| $`(1,4)`$ | 2 | $`(1,3,10)`$ |
-| $`(1,4)`$ | 3 | $`(1,3,10,37)`$ |
-| $`(1,4,4)`$ | 2 | $`(1,4,3,11,34,101)`$ |
-| $`(1,3,2,5,5)`$ | 3 | $`(1,3,2,5,4,9,8,17,16,33)`$ |
+### 6.3 Table of expansions
+
+The values and branches of official ω-Y were computed with [reference/official/omegay-trace.cjs](../../reference/official/omegay-trace.cjs), and the 1-Y values with a Python program that follows the definition of the 1-Y version (2026-09-27). "Branches used" lists the numbers of the branches of the branch tree of §5.7 that make edges, and (0) when there is no root. The unchanged branches (1-1), (2-1), (3-1) are not written. ★ means that the expression is the lexicographically smallest, in the ranges of §5.8, among the expansions ($`n = 2`$) that use the branch. The column "1-Y" is the value of the same expression expanded by the 1-Y rule (1-Y version §6). "same" means that the value is the same as in official ω-Y.
+
+| expression $`s`$ | $`n`$ | $`s[n]`$ | branches used | 1-Y |
+|---|---|---|---|---|
+| $`(1)`$ | 5 | $`()`$ | (0)★ | same |
+| $`(1,2)`$ | 3 | $`(1,1,1,1)`$ | none | same |
+| $`(1,2,2)`$ | 2 | $`(1,2,1,2,1,2)`$ | (2-2)★ | same |
+| $`(1,2,3)`$ | 1 | $`(1,2,2)`$ | (2-3-2) | same |
+| $`(1,2,3)`$ | 2 | $`(1,2,2,2)`$ | (2-3-2)★ | same |
+| $`(1,2,4)`$ | 2 | $`(1,2,3,4)`$ | (2-3-1)★ | same |
+| $`(1,2,4,3)`$ | 2 | $`(1,2,4,2,4,2,4)`$ | (2-2), (2-3-2) | same |
+| $`(1,2,4,8,10,8)`$ | 2 | $`(1,2,4,8,10,7,12,14,11,17,19)`$ | (2-2), (2-3-1) | same |
+| $`(1,3)`$ | 2 | $`(1,2,4)`$ | (3-2-1-2)★, (3-2-1-3)★ | same |
+| $`(1,3)`$ | 3 | $`(1,2,4,8)`$ | (3-2-1-2), (3-2-1-3) | same |
+| $`(1,3,2)`$ | 2 | $`(1,3,1,3,1,3)`$ | (1-2)★, (2-2) | same |
+| $`(1,3,2,5)`$ | 2 | $`(1,3,2,4,8)`$ | (3-2-1-1)★, (3-2-1-2), (3-2-1-3) | same |
+| $`(1,3,2,5,5)`$ | 3 | $`(1,3,2,5,4,9,8,17,16,33)`$ | (2-2), (3-2-1-1), (3-2-1-2), (3-2-1-3) | same |
+| $`(1,3,3)`$ | 0 | $`(1,3)`$ | none | same |
+| $`(1,3,3)`$ | 1 | $`(1,3,2,5)`$ | (2-2), (3-2-1-2), (3-2-1-3) | same |
+| $`(1,3,3)`$ | 2 | $`(1,3,2,5,7,12)`$ | (2-2), (3-2-1-2), (3-2-1-3) | $`(1,3,2,5,4,9)`$ |
+| $`(1,3,3)`$ | 3 | $`(1,3,2,5,7,12,19,31)`$ | (2-2), (3-2-1-2), (3-2-1-3) | $`(1,3,2,5,4,9,8,17)`$ |
+| $`(1,3,4)`$ | 1 | $`(1,3,3)`$ | (1-2), (2-3-2) | same |
+| $`(1,3,4)`$ | 2 | $`(1,3,3,3)`$ | (1-2), (2-3-2) | same |
+| $`(1,3,4,2,5,6,5)`$ | 2 | $`(1,3,4,2,5,6,4,9,15,8,17,32)`$ | (2-2), (3-2-1-1), (3-2-1-2), (3-2-1-3) | $`(1,3,4,2,5,6,4,9,10,8,17,18)`$ |
+| $`(1,3,8,9,8)`$ | 1 | $`(1,3,8,9,7,16,26)`$ | (2-2), (2-3-2), (3-2-1-1), (3-2-1-2), (3-2-1-3) | $`(1,3,8,9,7,16,17)`$ |
+| $`(1,3,9,23)`$ | 2 | $`(1,3,9,22,50,110,238)`$ | (2-2), (2-3-1), (3-2-1-1), (3-2-1-2), (3-2-1-3) | same |
+| $`(1,3,10)`$ | 2 | $`(1,3,9,27)`$ | (2-3-1), (2-4)★, (3-2-1-1), (3-2-1-2), (3-2-1-3) | same |
+| $`(1,4)`$ | 1 | $`(1,3)`$ | none | same |
+| $`(1,4)`$ | 2 | $`(1,3,10)`$ | (3-2-1-2), (3-2-1-3), (3-2-1-4)★ | $`(1,3,9)`$ |
+| $`(1,4)`$ | 3 | $`(1,3,10,37)`$ | (3-2-1-2), (3-2-1-3), (3-2-1-4) | $`(1,3,9,27)`$ |
+| $`(1,4,4)`$ | 2 | $`(1,4,3,11,34,101)`$ | (2-2), (3-2-1-2), (3-2-1-3), (3-2-1-4) | $`(1,4,3,10,9,28)`$ |
+
+$`(1, 3, 10)`$ is not reached from a seed in 1-Y (§5.8). Its expansion gives the same values under the 1-Y rule, but the layers of the edges are shifted from the 1-Y layers, so it uses (2-4).
 
 ## 7. The difference from weak-magma ω-Y
 
