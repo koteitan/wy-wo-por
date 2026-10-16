@@ -6,6 +6,7 @@
 
 - 下の組み立ての仮定のうち偽のものは、すべて弱めた命題に置き換えて証明した。最後の組み立ては [OmegaY/Official/Recon/FinalStageF.lean](../OmegaY/Official/Recon/FinalStageF.lean) の `wellFounded_step` で、仮定は無い。
 - 経緯は [04-official-design.md](04-official-design.md) §6.1 の段 C〜F にある。下の §0 以降は段 C の時点の記録である。
+- 段 C のファイル `FinalAssembly.lean` は、段 F で使わなくなったのでコミットしていない。下の §1 の定理 `wellFounded_of_stageC` は、リポジトリには無い。
 
 ## 0. 注意（見直し、2026-09-24）
 
@@ -18,7 +19,7 @@
 ## 1. 要約
 
 - 公式の ω-Y の展開の整礎性 `WellFounded Descent.Step` を、段 C の 9 個の開いた命題だけを仮定にして証明した。
-  - ファイル：[OmegaY/Official/Recon/FinalAssembly.lean](../OmegaY/Official/Recon/FinalAssembly.lean)
+  - ファイル：`OmegaY/Official/Recon/FinalAssembly.lean`（コミットしていない）
   - 定理：`OmegaY.Official.Recon.FinalAssembly.wellFounded_of_stageC`
   - `leanman check` は exit 0。`#print axioms` は `[propext, Classical.choice, Quot.sound]` だけ。`sorry`、新しい公理、`native_decide` は無い。
 - 仮定は次の 9 個で、これ以外の仮定は無い。
