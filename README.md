@@ -23,3 +23,10 @@
 - 途中で偽と分かった仮定と、その直し方は [notes/04-official-design.md](notes/04-official-design.md) §6.1 と [notes/06-final-assembly.md](notes/06-final-assembly.md) にある。
 - 作業は branch `feature/official-expansion` で行った。
 - この証明は [koteitan/googology-lean](https://github.com/koteitan/googology-lean) の [Notation/OmegaY](https://github.com/koteitan/googology-lean/tree/feature/trio-pair/Googology/Notation/OmegaY) に Lean 4.30.0 へ移植した。
+
+## 参考文献
+
+- Rachel Hunter, "Well-Orderedness of the Bashicu Matrix System", [arXiv](https://arxiv.org/abs/2307.04606), 2023.
+- DH, "Bashicu Matrix System ver. 4 の停止性と展開関係の整礎性", [巨大数研究 Wiki](https://googology.fandom.com/ja/wiki/%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB:BM4(%E4%BD%9C%E6%88%90%E8%80%85%E6%83%85%E5%A0%B1%E4%BB%98%E3%81%8D).pdf), 2026.
+- Phyrion, "0-Y / BMS and 1-Y: Expansion, Well-Ordering, and Lean Formalization", [github](https://github.com/Phyrion1343/1Y-Well-Ordering-Lean), 2026.
+- Phyrion, "ω-Y well-ordering in Lean", [github](https://github.com/Phyrion1343/omega-Y-Well-Ordering-Lean), 2026.
