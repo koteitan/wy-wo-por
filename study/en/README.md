@@ -1,4 +1,4 @@
-[← Back](../../README-en.md) | [English](README.md) | [Japanese](../README.md)
+[← parent](../../README-en.md) | [English](README.md) | [Japanese](../README.md)
 
 # study/
 

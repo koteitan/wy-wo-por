@@ -1,11 +1,12 @@
-[← Back](README.md) | [English](rule.md) | [Japanese](../rule.md)
+[← parent](README.md) | [English](rule.md) | [Japanese](../rule.md)
 
 # Working rules for study/
 
 ## Files
 
 - The Japanese text is in `study/*.md` and the English translation in `study/en/*.md`. The translation has the same sections, tables and formulas as the Japanese text.
-- The first line of each file is a navigation line. A Japanese note has `[← Back](README.md) | [English](en/FILE) | [Japanese](FILE)`, an English note has `[← Back](README.md) | [English](FILE) | [Japanese](../FILE)`.
+- The first line of each file is a navigation line. A Japanese note has `[← parent](README.md) ( [1](01-….md) 2 [3](03-….md) … ) ( [English](en/FILE) | [Japanese](FILE) )`, an English note has `[← parent](README.md) ( [1](01-….md) 2 [3](03-….md) … ) ( [English](FILE) | [Japanese](../FILE) )`. List every chapter number, and link all of them except the number of the note itself. After adding or removing a chapter, update the first line of every note.
+- Put the chapter number before the title: `# ２章: タイトル` in Japanese, `# Chapter 2: Title` in English.
 
 ## Order
 

@@ -1,6 +1,6 @@
-[← Back](README.md) | [English](en/01-ordinals.md) | [Japanese](01-ordinals.md)
+[← parent](README.md) ( 1 [2](02-well-founded.md) [3](03-sigma1-elementary.md) [4](04-patterns-of-resemblance.md) [5](05-omegay-mountain.md) [6](06-combinatorial-layer.md) [7](07-relation-r.md) [8](08-closure-chain.md) [9](09-obligations.md) [10](10-official-descent.md) ) ( [English](en/01-ordinals.md) | [Japanese](01-ordinals.md) )
 
-# 順序数と ω₁
+# １章: 順序数と ω₁
 
 前提
 

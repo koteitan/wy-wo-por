@@ -1,11 +1,12 @@
-[← Back](README.md) | [English](en/rule.md) | [Japanese](rule.md)
+[← parent](README.md) | [English](en/rule.md) | [Japanese](rule.md)
 
 # study/ の作業ルール
 
 ## ファイル
 
 - 日本語の本文は `study/*.md`、英訳は `study/en/*.md` に置く。英訳は日本語と同じ節、同じ表、同じ式を持つ。
-- 各ファイルの 1 行目に行き来のリンクを置く。日本語のノートは `[← Back](README.md) | [English](en/ファイル名) | [Japanese](ファイル名)`、英語のノートは `[← Back](README.md) | [English](ファイル名) | [Japanese](../ファイル名)` の形である。
+- 各ファイルの 1 行目に行き来のリンクを置く。日本語のノートは `[← parent](README.md) ( [1](01-….md) 2 [3](03-….md) … ) ( [English](en/ファイル名) | [Japanese](ファイル名) )`、英語のノートは `[← parent](README.md) ( [1](01-….md) 2 [3](03-….md) … ) ( [English](ファイル名) | [Japanese](../ファイル名) )` の形である。全章の番号を並べ、そのノート自身の番号だけはリンクにしない。章を増減したら、全部のノートの 1 行目を直す。
+- タイトルの前に章番号を付ける。日本語は `# ２章: タイトル`、英語は `# Chapter 2: Title` の形である。
 
 ## 並べ方
 

@@ -1,6 +1,6 @@
-[← Back](README.md) | [English](en/09-obligations.md) | [Japanese](09-obligations.md)
+[← parent](README.md) ( [1](01-ordinals.md) [2](02-well-founded.md) [3](03-sigma1-elementary.md) [4](04-patterns-of-resemblance.md) [5](05-omegay-mountain.md) [6](06-combinatorial-layer.md) [7](07-relation-r.md) [8](08-closure-chain.md) 9 [10](10-official-descent.md) ) ( [English](en/09-obligations.md) | [Japanese](09-obligations.md) )
 
-# 3 つの定理の証明
+# ９章: 3 つの定理の証明
 
 前提
 
